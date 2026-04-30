@@ -1,0 +1,64 @@
+{
+  "_comment": "Extended evaluation set with schema drift variants for robustness testing",
+  "_note": "Run: python scripts/evaluate.py --eval-file eval/eval_pairs_extended.json",
+
+  "direct_title_matches": [
+    {"input_title": "HR Manager", "input_description": "", "ground_truth_onet_code": "11-3040.00", "ground_truth_slot": "Human Resources Managers", "pair_type": "direct_title", "variant": "clean"},
+    {"input_title": "Human Resources Manager", "input_description": "Manage HR department, recruitment, and employee relations", "ground_truth_onet_code": "11-3040.00", "ground_truth_slot": "Human Resources Managers", "pair_type": "direct_title", "variant": "with_description"},
+    {"input_title": "Software Engineer", "input_description": "", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "direct_title", "variant": "clean"},
+    {"input_title": "Data Scientist", "input_description": "", "ground_truth_onet_code": "15-2021.00", "ground_truth_slot": "Data Scientists", "pair_type": "direct_title", "variant": "clean"},
+    {"input_title": "Financial Analyst", "input_description": "", "ground_truth_onet_code": "13-2051.00", "ground_truth_slot": "Financial Analysts", "pair_type": "direct_title", "variant": "clean"},
+    {"input_title": "Marketing Manager", "input_description": "", "ground_truth_onet_code": "11-2021.00", "ground_truth_slot": "Marketing Managers", "pair_type": "direct_title", "variant": "clean"}
+  ],
+
+  "alternate_title_variants": [
+    {"input_title": "People Operations Manager", "input_description": "Lead people team, benefits, compensation", "ground_truth_onet_code": "11-3040.00", "ground_truth_slot": "Human Resources Managers", "pair_type": "alternate_title", "variant": "clean"},
+    {"input_title": "Full Stack Developer", "input_description": "Build web applications using React and Node.js", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "alternate_title", "variant": "clean"},
+    {"input_title": "Machine Learning Engineer", "input_description": "Build ML models and deploy to production", "ground_truth_onet_code": "15-2021.00", "ground_truth_slot": "Data Scientists", "pair_type": "alternate_title", "variant": "clean"},
+    {"input_title": "Growth Marketing Lead", "input_description": "Drive user acquisition and retention", "ground_truth_onet_code": "11-2021.00", "ground_truth_slot": "Marketing Managers", "pair_type": "alternate_title", "variant": "clean"}
+  ],
+
+  "hk_gba_overlay_variants": [
+    {"input_title": "People Lead", "input_description": "", "ground_truth_onet_code": "11-3040.00", "ground_truth_slot": "Human Resources Managers", "pair_type": "hk_overlay", "variant": "hk_title"},
+    {"input_title": "Head of Talent", "input_description": "", "ground_truth_onet_code": "11-3040.00", "ground_truth_slot": "Human Resources Managers", "pair_type": "hk_overlay", "variant": "hk_title"},
+    {"input_title": "HRBP", "input_description": "", "ground_truth_onet_code": "13-1071.00", "ground_truth_slot": "Human Resources Specialists", "pair_type": "hk_overlay", "variant": "hk_title"},
+    {"input_title": "Backend Engineer", "input_description": "", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "hk_overlay", "variant": "hk_title"},
+    {"input_title": "Fullstack Engineer", "input_description": "", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "hk_overlay", "variant": "hk_title"},
+    {"input_title": "Cloud Architect", "input_description": "", "ground_truth_onet_code": "15-1241.00", "ground_truth_slot": "Computer Network Architects", "pair_type": "hk_overlay", "variant": "hk_title"},
+    {"input_title": "Fund Accountant", "input_description": "", "ground_truth_onet_code": "13-2011.00", "ground_truth_slot": "Accountants and Auditors", "pair_type": "hk_overlay", "variant": "hk_title"}
+  ],
+
+  "schema_drift_missing_description": [
+    {"input_title": "Senior Software Engineer", "input_description": "", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "senior_variant", "variant": "title_only"},
+    {"input_title": "Senior Financial Analyst", "input_description": "", "ground_truth_onet_code": "13-2051.00", "ground_truth_slot": "Financial Analysts", "pair_type": "senior_variant", "variant": "title_only"},
+    {"input_title": "Chief People Officer", "input_description": "", "ground_truth_onet_code": "11-1011.00", "ground_truth_slot": "Chief Executives", "pair_type": "senior_variant", "variant": "title_only"},
+    {"input_title": "VP Engineering", "input_description": "", "ground_truth_onet_code": "11-3021.00", "ground_truth_slot": "Computer and Information Systems Managers", "pair_type": "senior_variant", "variant": "title_only"}
+  ],
+
+  "schema_drift_noisy_titles": [
+    {"input_title": "[Remote] Sr. SWE", "input_description": "Builds backend systems", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "alternate_title", "variant": "noisy_title"},
+    {"input_title": "HR Manager | Hong Kong", "input_description": "Manages HR team", "ground_truth_onet_code": "11-3040.00", "ground_truth_slot": "Human Resources Managers", "pair_type": "direct_title", "variant": "noisy_title"},
+    {"input_title": "Frontend Dev (React)", "input_description": "", "ground_truth_onet_code": "15-1254.00", "ground_truth_slot": "Web Developers", "pair_type": "alternate_title", "variant": "noisy_title"},
+    {"input_title": "ML Eng. - AI Team", "input_description": "", "ground_truth_onet_code": "15-2021.00", "ground_truth_slot": "Data Scientists", "pair_type": "alternate_title", "variant": "noisy_title"}
+  ],
+
+  "abbreviation_expansion": [
+    {"input_title": "Sr. Backend Engineer", "input_description": "", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "alternate_title", "variant": "abbreviation"},
+    {"input_title": "Jr. Accountant", "input_description": "", "ground_truth_onet_code": "13-2011.00", "ground_truth_slot": "Accountants and Auditors", "pair_type": "alternate_title", "variant": "abbreviation"},
+    {"input_title": "SWE", "input_description": "", "ground_truth_onet_code": "15-1252.00", "ground_truth_slot": "Software Developers", "pair_type": "abbreviation", "variant": "abbreviation"},
+    {"input_title": "PM", "input_description": "Manages product roadmap", "ground_truth_onet_code": "11-1021.00", "ground_truth_slot": "General and Operations Managers", "pair_type": "abbreviation", "variant": "abbreviation"},
+    {"input_title": "VP of Eng", "input_description": "", "ground_truth_onet_code": "11-3021.00", "ground_truth_slot": "Computer and Information Systems Managers", "pair_type": "abbreviation", "variant": "abbreviation"}
+  ],
+
+  "cross_industry_same_function": [
+    {"input_title": "Account Executive", "input_description": "Manage enterprise client accounts and close deals", "ground_truth_onet_code": "41-4012.00", "ground_truth_slot": "Sales Representatives, Wholesale and Manufacturing", "pair_type": "alternate_title", "variant": "cross_industry"},
+    {"input_title": "Business Development Manager", "input_description": "", "ground_truth_onet_code": "41-1012.00", "ground_truth_slot": "Sales Managers", "pair_type": "hk_overlay", "variant": "cross_industry"},
+    {"input_title": "Sales Executive", "input_description": "", "ground_truth_onet_code": "41-4012.00", "ground_truth_slot": "Sales Representatives, Wholesale and Manufacturing", "pair_type": "hk_overlay", "variant": "cross_industry"}
+  ],
+
+  "comparison_pairs": [
+    {"job_a": {"title": "VP People Operations", "description": ""}, "job_b": {"title": "Head of HR", "description": ""}, "pay_comparable": true, "reason": "Same function and seniority"},
+    {"job_a": {"title": "Senior Software Engineer", "description": ""}, "job_b": {"title": "Senior Backend Engineer", "description": ""}, "pay_comparable": true, "reason": "Same family, seniority, and similar skills"},
+    {"job_a": {"title": "Software Engineer", "description": ""}, "job_b": {"title": "Marketing Manager", "description": ""}, "pay_comparable": false, "reason": "Different families"}
+  ]
+}

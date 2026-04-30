@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8765:8000"
+    environment:
+      - PORT=8000
+      - PYTHONPATH=/app
+      # Optional: uncomment and set for LLM inference
+      # - NVIDIA_API_KEY=${NVIDIA_API_KEY}
+      # - OPENAI_API_KEY=${OPENAI_API_KEY}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
