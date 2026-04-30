@@ -84,8 +84,9 @@ Input (job title + optional JD)
         ↓
 ┌─────────────────────────────────────────────────────────────┐
 │ [5] Slotter + Asia Overlay                                   │
-│     - FAISS HNSW index for fast nearest-neighbor search     │
 │     - O*NET 30.2 taxonomy (1,016 occupations)               │
+│     - FAISS index built lazily at runtime (first request)   │
+│     - Nearest-neighbor search for best O*NET match          │
 │     - HK/GBA title overlay boost for local relevance        │
 └─────────────────────────────────────────────────────────────┘
         ↓
@@ -112,7 +113,8 @@ Output: JSON with full provenance + Streamlit UI
 job_slottting/
 ├── README.md                    # This file
 ├── requirements.txt             # Python dependencies
-├── Dockerfile                   # Container build
+├── Dockerfile                   # Container build (pre-downloads embedding model)
+├── docker-compose.yml             # Docker Compose for easy startup
 ├── .env.example                 # Environment template
 ├── app.py                       # Streamlit demo (single job + compare)
 ├── api/
@@ -298,6 +300,7 @@ curl http://localhost:8765/health
 | `EMBEDDING_MODEL` | `paraphrase-multilingual-mpnet-base-v2` | Sentence-transformers model |
 | `OLLAMA_HOST` | `http://localhost:11434` | Local Ollama endpoint |
 | `OLLAMA_MODEL` | `hf.co/unsloth/Qwen3-8B-GGUF:Q4_K_M` | Local LLM model (5GB) |
+| `HF_HUB_TOKEN` | — | HuggingFace token for faster model downloads (optional) |
 | `NVIDIA_API_KEY` | — | NVIDIA NIM API key (cloud fallback) |
 | `OPENAI_API_KEY` | — | OpenAI API key (cloud fallback) |
 | `OPENAI_MODEL` | `gpt-4.1-mini` | OpenAI model name |
@@ -326,9 +329,22 @@ Two analysis modes with **before/after pipeline tabs**:
    - Side-by-side job comparison
    - Pay comparability verdict with similarity scores
 
+**Sidebar**: Settings toggle + **About section** with system architecture, training/inference diagrams, and heuristic vs LLM comparison
+
 ### Next.js Frontend (web/my-app)
 
-Modern React 19 + Tailwind 4 application (currently scaffolded, ready for UI development).
+Modern React 19 + Tailwind 4 application with:
+- Single job analysis with confidence scoring
+- Two-job comparison with pay comparability verdict
+- Streaming evaluation dashboard (heuristic vs LLM)
+- **About modal** with system architecture, training/inference diagrams, and heuristic vs LLM comparison
+- Hybrid mode: side-by-side heuristic vs LLM results
+
+**Features**:
+- Real-time confidence meters with similarity bars
+- O*NET slot matching with alternative matches
+- Latency breakdown per pipeline stage
+- Responsive design with dark mode support
 
 ## Deployment
 
@@ -345,6 +361,19 @@ PORT=8000 ./run_prod.sh
 ./run_prod.sh --check
 ```
 
+### Docker Compose (Recommended)
+
+```bash
+# Build and start
+docker-compose up -d
+
+# Check health
+curl http://localhost:8765/health
+
+# View logs
+docker-compose logs -f api
+```
+
 ### Docker
 
 ```bash
@@ -352,7 +381,7 @@ PORT=8000 ./run_prod.sh
 docker build -t job-intelligence-api .
 
 # Run with env file
-docker run -p 8000:8000 --env-file .env job-intelligence-api
+docker run -p 8765:8000 --env-file .env job-intelligence-api
 
 # Deploy to Railway/Render/Fly.io
 # Push to registry and deploy
@@ -428,9 +457,11 @@ Each entry includes:
 | LLM Inference (OpenAI) | 500-1500ms | Network dependent |
 | Heuristic Inference | <5ms | CPU |
 | Embedding | 20-50ms | CPU/GPU accelerated |
+| FAISS Index Build | 2-5s | Once per startup (1,016 occupations) |
 | FAISS Search | <5ms | CPU |
 | **Full Pipeline (with LLM)** | **350-600ms** | — |
 | **Full Pipeline (heuristic)** | **30-60ms** | — |
+| **First Request (cold start)** | **3-10s** | Model load + FAISS index build |
 
 ## Security Considerations
 

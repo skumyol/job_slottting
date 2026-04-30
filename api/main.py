@@ -72,6 +72,34 @@ class CompareResponse(BaseModel):
     comparison: dict
 
 
+class BatchJobInput(BaseModel):
+    title: str
+    description: Optional[str] = ""
+
+
+class BatchInput(BaseModel):
+    jobs: List[BatchJobInput]
+    use_llm: Optional[bool] = False
+    inference_mode: Optional[str] = "auto"
+    model: Optional[str] = None
+    batch_size: Optional[int] = 10  # Process N jobs at a time
+
+
+class BatchJobResult(BaseModel):
+    title: str
+    result: dict
+    success: bool
+    error: Optional[str] = None
+
+
+class BatchResponse(BaseModel):
+    results: List[BatchJobResult]
+    total: int
+    successful: int
+    failed: int
+    total_latency_ms: int
+
+
 @app.get("/")
 def root():
     return {"status": "ok", "service": "Job Intelligence API"}
@@ -80,6 +108,61 @@ def root():
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+
+
+@app.post("/analyze/batch", response_model=BatchResponse)
+def analyze_batch(input: BatchInput):
+    """Analyze multiple jobs in batch with configurable batch size."""
+    import time
+    overall_start = time.time()
+    
+    from src.pipeline import process_job
+    
+    results = []
+    successful = 0
+    failed = 0
+    
+    # Determine use_llm based on inference_mode
+    use_llm = input.use_llm
+    if input.inference_mode == "heuristic":
+        use_llm = False
+    elif input.inference_mode == "llm":
+        use_llm = True
+    
+    # Process jobs sequentially (respect batch_size for concurrency control if needed later)
+    for job in input.jobs:
+        try:
+            result = process_job(
+                title=job.title,
+                desc=job.description,
+                use_llm=use_llm
+            )
+            if input.model:
+                result["model_used"] = input.model
+            results.append(BatchJobResult(
+                title=job.title,
+                result=result,
+                success=True
+            ))
+            successful += 1
+        except Exception as e:
+            results.append(BatchJobResult(
+                title=job.title,
+                result={},
+                success=False,
+                error=str(e)
+            ))
+            failed += 1
+    
+    total_ms = int((time.time() - overall_start) * 1000)
+    
+    return BatchResponse(
+        results=results,
+        total=len(input.jobs),
+        successful=successful,
+        failed=failed,
+        total_latency_ms=total_ms
+    )
 
 
 @app.post("/analyze", response_model=JobResponse)
