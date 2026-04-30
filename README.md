@@ -486,8 +486,6 @@ MIT License — Code
 
 O*NET data is CC BY 4.0 from US Department of Labor, Employment and Training Administration
 
----
-
-*Built for TIPPIN CO. LIMITED*
+----
 
 *Powered by: O*NET 30.2 | sentence-transformers | FAISS | Ollama | FastAPI | Streamlit | Next.js*

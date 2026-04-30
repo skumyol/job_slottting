@@ -153,7 +153,6 @@ with st.sidebar:
     """)
     
     st.markdown("---")
-    st.caption("Built for TIPPIN CO. LIMITED challenge")
 
 # Mode selection
 mode = st.radio("Select mode:", ["Single Job Analysis", "Compare Two Jobs", "Batch Analysis"], horizontal=True)
